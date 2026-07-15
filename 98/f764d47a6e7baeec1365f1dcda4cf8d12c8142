@@ -1,0 +1,98 @@
+.node-version
+  s_38bec018546cd8::t_21975a1f5a359c 1 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a57611596d3792b5ca7f496","tool_type":"agent","tool_id":"apply_patch","line_ranges":[{"Single":1}]}]}
+package.json
+  s_38bec018546cd8::t_6f0f7a86111c05 6-8 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a57610c96d3792b5ca7f47f","tool_type":"agent","tool_id":"apply_patch","line_ranges":[{"Range":[6,8]}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "98f764d47a6e7baeec1365f1dcda4cf8d12c8142",
+  "prompts": {},
+  "sessions": {
+    "s_38bec018546cd8": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a57237496d3792b5ca7e347",
+        "model": "gpt-5.4__dev"
+      },
+      "human_author": "Your Name <yourname@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {
+    ".node-version": [
+      {
+        "hash": "s_38bec018546cd8::t_21975a1f5a359c",
+        "line_ranges": [
+          {
+            "Single": 1
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a57611596d3792b5ca7f496",
+            "tool_type": "agent",
+            "tool_id": "apply_patch",
+            "line_ranges": [
+              {
+                "Single": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package.json": [
+      {
+        "hash": "s_38bec018546cd8::t_6f0f7a86111c05",
+        "line_ranges": [
+          {
+            "Range": [
+              6,
+              8
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a57610c96d3792b5ca7f47f",
+            "tool_type": "agent",
+            "tool_id": "apply_patch",
+            "line_ranges": [
+              {
+                "Range": [
+                  6,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_38bec018546cd8": {
+      "tool": "trae",
+      "conversation_id": "6a57237496d3792b5ca7e347",
+      "session_id": "6a57237496d3792b5ca7e347",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_38bec018546cd8::t_21975a1f5a359c": {
+      "tool": "trae",
+      "conversation_id": "6a57237496d3792b5ca7e347",
+      "session_id": "6a57237496d3792b5ca7e347",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_38bec018546cd8::t_6f0f7a86111c05": {
+      "tool": "trae",
+      "conversation_id": "6a57237496d3792b5ca7e347",
+      "session_id": "6a57237496d3792b5ca7e347",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
