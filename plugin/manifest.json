@@ -1,0 +1,12 @@
+{
+  "name": "Figma Phone Shot",
+  "id": "figma-phone-shot",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["__PLUGIN_ALLOWED_DOMAIN__"],
+    "reasoning": "插件需要连接用户配置的本地或公网上传服务，用于创建会话、展示二维码并获取手机上传的截图。"
+  }
+}

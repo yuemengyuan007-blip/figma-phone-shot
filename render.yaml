@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: figma-phone-shot
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SESSION_TTL_MS
+        value: 1800000

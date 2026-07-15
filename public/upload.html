@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>上传截图到 Figma</title>
+    <link rel="stylesheet" href="/upload.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" aria-labelledby="page-title">
+        <div class="eyebrow">Figma Phone Shot</div>
+        <h1 id="page-title">把手机截图传到当前 Figma 文件</h1>
+        <p class="intro">
+          选择手机相册里的截图，上传后插件会自动把图片插入到 Figma 当前画布。
+        </p>
+
+        <div class="status" id="statusBox">
+          <span class="dot"></span>
+          <span id="statusText">正在检查会话...</span>
+        </div>
+
+        <form id="uploadForm" class="upload-form">
+          <label class="drop-zone" for="imageInput">
+            <span class="drop-title">选择一张或多张截图</span>
+            <span class="drop-subtitle">支持 PNG、JPG、WebP，单张最大 12 MB</span>
+            <input id="imageInput" name="image" type="file" accept="image/*" multiple />
+          </label>
+
+          <div class="preview" id="preview" hidden>
+            <img id="previewImage" alt="待上传截图预览" />
+            <div>
+              <strong id="fileName"></strong>
+              <span id="fileSize"></span>
+            </div>
+          </div>
+
+          <button id="submitButton" type="submit" disabled>上传到 Figma</button>
+        </form>
+
+        <p class="privacy">
+          图片只会短期保存在当前服务内存中，默认 30 分钟后过期清理。
+        </p>
+      </section>
+    </main>
+
+    <script src="/upload.js" type="module"></script>
+  </body>
+</html>

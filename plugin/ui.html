@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        color: #f7f4ea;
+        background: #111111;
+        font-family:
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 18% -12%, rgba(182, 255, 77, 0.28), transparent 180px),
+          #111111;
+      }
+
+      .shell {
+        display: grid;
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .hero,
+      .card {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .eyebrow {
+        color: #b6ff4d;
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 6px 0 0;
+        font-size: 24px;
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+      }
+
+      p {
+        margin: 0;
+        color: #aab2bf;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: #c9d0d8;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        outline: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        font-size: 12px;
+      }
+
+      input:focus {
+        border-color: #b6ff4d;
+      }
+
+      button {
+        height: 42px;
+        border: 0;
+        border-radius: 14px;
+        background: #b6ff4d;
+        color: #111111;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      button.secondary {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+      }
+
+      button.textlike {
+        height: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #b6ff4d;
+        text-align: left;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        filter: grayscale(1) opacity(0.55);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .qr-wrap {
+        display: grid;
+        place-items: center;
+        min-height: 214px;
+        border-radius: 18px;
+        background: #ffffff;
+      }
+
+      .qr-wrap img {
+        width: 196px;
+        height: 196px;
+      }
+
+      .session {
+        overflow-wrap: anywhere;
+        color: #ffffff;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .saved-url {
+        color: #798390;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .status {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #cbd3dc;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .status.ok {
+        color: #dfffaa;
+      }
+
+      .status.error {
+        color: #ffb8b8;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        margin-top: 5px;
+        border-radius: 999px;
+        background: currentColor;
+        box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.06);
+        flex: 0 0 auto;
+      }
+
+      .muted {
+        color: #798390;
+        font-size: 11px;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow">Figma Phone Shot</div>
+        <h1>打开插件，直接扫码</h1>
+        <p>首次保存一次服务地址，后面打开插件会自动生成新的上传二维码。</p>
+      </section>
+
+      <section id="qrCard" class="card hidden">
+        <div class="qr-wrap">
+          <img id="qrImage" alt="手机上传二维码" />
+        </div>
+        <div class="session" id="uploadUrl"></div>
+        <div class="grid">
+          <button id="refreshButton">重新生成二维码</button>
+          <button id="copyButton" class="secondary" disabled>复制链接</button>
+        </div>
+        <button id="changeButton" class="textlike" type="button">更换服务地址</button>
+        <div class="saved-url" id="savedBaseUrl"></div>
+      </section>
+
+      <section id="settingsCard" class="card hidden">
+        <label>
+          上传服务地址
+          <input id="baseUrl" placeholder="https://your-tunnel.example.com" />
+        </label>
+        <div class="grid">
+          <button id="createButton">保存并生成二维码</button>
+          <button id="cancelButton" class="secondary hidden" type="button">取消</button>
+        </div>
+        <p class="muted">
+          本地调试建议使用 cloudflared 或 ngrok，把公网 HTTPS 地址填在这里。
+        </p>
+      </section>
+
+      <section class="status" id="statusBox">
+        <span class="dot"></span>
+        <span id="statusText">正在读取已保存的服务地址。</span>
+      </section>
+    </main>
+
+    <script>
+      const baseUrlInput = document.getElementById('baseUrl')
+      const createButton = document.getElementById('createButton')
+      const cancelButton = document.getElementById('cancelButton')
+      const refreshButton = document.getElementById('refreshButton')
+      const copyButton = document.getElementById('copyButton')
+      const changeButton = document.getElementById('changeButton')
+      const qrCard = document.getElementById('qrCard')
+      const settingsCard = document.getElementById('settingsCard')
+      const qrImage = document.getElementById('qrImage')
+      const uploadUrlEl = document.getElementById('uploadUrl')
+      const savedBaseUrlEl = document.getElementById('savedBaseUrl')
+      const statusBox = document.getElementById('statusBox')
+      const statusText = document.getElementById('statusText')
+
+      let activeSession = null
+      let pollTimer = null
+      let sessionEvents = null
+      const insertedImageIds = new Set()
+      const queuedImageIds = new Set()
+      const pendingInsertRequests = new Map()
+      let isPolling = false
+      let nextInsertRequestId = 1
+      let insertQueue = Promise.resolve()
+      const FAST_POLL_INTERVAL_MS = 2500
+      const SLOW_POLL_INTERVAL_MS = 15000
+      let currentUploadUrl = ''
+      let currentBaseUrl = ''
+      const embeddedBaseUrl = '__PLUGIN_DEFAULT_BASE_URL__'
+      let pendingSettingsResolver = null
+      let pendingSaveResolver = null
+
+      function normalizeBaseUrl(value) {
+        return value.trim().replace(/\/$/, '')
+      }
+
+      function setStatus(text, variant = '') {
+        statusBox.className = `status ${variant}`.trim()
+        statusText.textContent = text
+      }
+
+      function setBusy(isBusy) {
+        createButton.disabled = isBusy
+        refreshButton.disabled = isBusy
+        changeButton.disabled = isBusy
+      }
+
+      function setSettingsVisible(visible) {
+        settingsCard.classList.toggle('hidden', !visible)
+        cancelButton.classList.toggle('hidden', !currentBaseUrl || !visible)
+      }
+
+      function setQrVisible(visible) {
+        qrCard.classList.toggle('hidden', !visible)
+      }
+
+      function setSavedBaseUrl(baseUrl) {
+        currentBaseUrl = baseUrl
+        savedBaseUrlEl.textContent = baseUrl ? `当前服务地址：${baseUrl}` : ''
+      }
+
+      function postToPlugin(pluginMessage) {
+        parent.postMessage({ pluginMessage }, '*')
+      }
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearInterval(pollTimer)
+          pollTimer = null
+        }
+      }
+
+      function closeSessionEvents() {
+        if (sessionEvents) {
+          sessionEvents.close()
+          sessionEvents = null
+        }
+      }
+
+      function resetPendingInsertRequests(message = '插图任务已取消，请重试。') {
+        pendingInsertRequests.forEach((request) => {
+          request.reject(new Error(message))
+        })
+        pendingInsertRequests.clear()
+        insertQueue = Promise.resolve()
+      }
+
+      function loadStoredBaseUrl() {
+        return new Promise((resolve) => {
+          pendingSettingsResolver = resolve
+          postToPlugin({ type: 'load-settings' })
+        })
+      }
+
+      function saveStoredBaseUrl(baseUrl) {
+        return new Promise((resolve) => {
+          pendingSaveResolver = resolve
+          postToPlugin({
+            type: 'save-settings',
+            baseUrl,
+          })
+        })
+      }
+
+      function requestInsertImages(payloads) {
+        return new Promise((resolve, reject) => {
+          const requestId = `insert-${nextInsertRequestId++}`
+          pendingInsertRequests.set(requestId, {
+            resolve,
+            reject,
+          })
+
+          postToPlugin({
+            type: 'insert-images',
+            requestId,
+            images: payloads,
+          })
+        })
+      }
+
+      function queueInsertImages(payloads) {
+        const task = insertQueue.then(() => requestInsertImages(payloads))
+        insertQueue = task.catch(() => [])
+        return task
+      }
+
+      function buildInsertPayloads(baseUrl, sessionId, images) {
+        return images.map((image) => ({
+          imageId: image.id,
+          url: `${baseUrl}/api/sessions/${encodeURIComponent(sessionId)}/images/${encodeURIComponent(image.id)}`,
+          name: image.name || 'Phone screenshot',
+          width: image.width,
+          height: image.height,
+        }))
+      }
+
+      async function processImages(baseUrl, sessionId, images) {
+        const pendingImages = images.filter(
+          (image) => !insertedImageIds.has(image.id) && !queuedImageIds.has(image.id),
+        )
+
+        if (pendingImages.length === 0) {
+          return []
+        }
+
+        pendingImages.forEach((image) => queuedImageIds.add(image.id))
+        setStatus(`收到 ${pendingImages.length} 张截图，正在插入画布...`)
+
+        try {
+          const insertedIds = await queueInsertImages(
+            buildInsertPayloads(baseUrl, sessionId, pendingImages),
+          )
+
+          insertedIds.forEach((imageId) => {
+            insertedImageIds.add(imageId)
+          })
+
+          return insertedIds
+        } finally {
+          pendingImages.forEach((image) => queuedImageIds.delete(image.id))
+        }
+      }
+
+      async function pollSession(baseUrl) {
+        if (!activeSession || isPolling) {
+          return
+        }
+
+        isPolling = true
+
+        try {
+          const res = await fetch(
+            `${baseUrl}/api/sessions/${encodeURIComponent(activeSession.id)}`,
+            {
+              cache: 'no-store',
+            },
+          )
+
+          if (!res.ok) {
+            stopPolling()
+            setStatus('上传会话已过期，请重新生成二维码。', 'error')
+            return
+          }
+
+          const session = await res.json()
+          activeSession = session
+
+          if (!session.hasImage || !Array.isArray(session.images) || session.images.length === 0) {
+            setStatus('二维码已就绪，等待手机上传截图。', 'ok')
+            return
+          }
+
+          const insertedIds = await processImages(baseUrl, session.id, session.images)
+
+          if (insertedIds.length === 0) {
+            const latestImage = session.images[session.images.length - 1]
+            setStatus(`已插入 ${latestImage.name}，等待新的截图。`, 'ok')
+            return
+          }
+
+          setStatus(`已插入 ${insertedIds.length} 张截图。继续上传可插入新截图。`, 'ok')
+        } finally {
+          isPolling = false
+        }
+      }
+
+      function startPolling(baseUrl, intervalMs = FAST_POLL_INTERVAL_MS, options = {}) {
+        stopPolling()
+
+        if (options.immediate !== false) {
+          pollSession(baseUrl).catch((error) => {
+            setStatus(error.message || '轮询失败，请检查服务。', 'error')
+          })
+        }
+
+        pollTimer = setInterval(() => {
+          pollSession(baseUrl).catch((error) => {
+            setStatus(error.message || '轮询失败，请检查服务。', 'error')
+          })
+        }, intervalMs)
+      }
+
+      function startSessionEvents(baseUrl, sessionId) {
+        closeSessionEvents()
+
+        try {
+          sessionEvents = new EventSource(
+            `${baseUrl}/api/sessions/${encodeURIComponent(sessionId)}/events`,
+          )
+
+          sessionEvents.addEventListener('ready', () => {
+            startPolling(baseUrl, SLOW_POLL_INTERVAL_MS, { immediate: false })
+          })
+
+          sessionEvents.addEventListener('images-updated', (event) => {
+            let payload = null
+
+            if (event && typeof event.data === 'string') {
+              try {
+                payload = JSON.parse(event.data)
+              } catch {
+                payload = null
+              }
+            }
+
+            const images = Array.isArray(payload?.images) ? payload.images : []
+
+            if (images.length === 0) {
+              pollSession(baseUrl).catch((error) => {
+                setStatus(error.message || '刷新失败，请检查服务。', 'error')
+              })
+              return
+            }
+
+            processImages(baseUrl, sessionId, images)
+              .then((insertedIds) => {
+                if (insertedIds.length > 0) {
+                  setStatus(`已插入 ${insertedIds.length} 张截图。继续上传可插入新截图。`, 'ok')
+                }
+              })
+              .catch((error) => {
+                setStatus(error.message || '刷新失败，请检查服务。', 'error')
+              })
+          })
+
+          sessionEvents.onerror = () => {
+            closeSessionEvents()
+            startPolling(baseUrl, FAST_POLL_INTERVAL_MS, { immediate: false })
+          }
+        } catch {
+          closeSessionEvents()
+          startPolling(baseUrl, FAST_POLL_INTERVAL_MS, { immediate: false })
+        }
+      }
+
+      async function createSession(options = {}) {
+        const baseUrl = normalizeBaseUrl(options.baseUrl || baseUrlInput.value)
+
+        if (!baseUrl) {
+          setSettingsVisible(true)
+          setStatus('请先填写上传服务地址。', 'error')
+          return
+        }
+
+        setBusy(true)
+        setStatus(options.auto ? '正在自动生成二维码...' : '正在创建上传会话...')
+
+        try {
+          if (options.persist !== false) {
+            await saveStoredBaseUrl(baseUrl)
+          }
+
+          const res = await fetch(`${baseUrl}/api/sessions`, {
+            method: 'POST',
+          })
+
+          if (!res.ok) {
+            throw new Error('服务没有返回可用会话')
+          }
+
+          activeSession = await res.json()
+          resetPendingInsertRequests('会话已刷新，请重新等待插图完成。')
+          insertedImageIds.clear()
+          queuedImageIds.clear()
+          isPolling = false
+          currentUploadUrl = activeSession.uploadUrl
+          setSavedBaseUrl(baseUrl)
+          baseUrlInput.value = baseUrl
+
+          qrImage.src = `${baseUrl}/api/qr?text=${encodeURIComponent(currentUploadUrl)}`
+          uploadUrlEl.textContent = currentUploadUrl
+          setQrVisible(true)
+          setSettingsVisible(false)
+          copyButton.disabled = false
+
+          startPolling(baseUrl, FAST_POLL_INTERVAL_MS)
+          startSessionEvents(baseUrl, activeSession.id)
+
+          setStatus(
+            options.auto ? '已自动生成二维码，等待手机上传截图。' : '二维码已就绪，等待手机上传截图。',
+            'ok',
+          )
+        } catch (error) {
+          setSettingsVisible(true)
+          const message =
+            error instanceof Error ? error.message : '创建上传会话失败，请检查服务地址。'
+          setStatus(message, 'error')
+
+          if (options.notify !== false) {
+            postToPlugin({
+              type: 'notify',
+              message: '创建上传会话失败，请检查服务地址',
+              error: true,
+            })
+          }
+        } finally {
+          setBusy(false)
+        }
+      }
+
+      async function initialize() {
+        try {
+          const storedBaseUrl = normalizeBaseUrl(await loadStoredBaseUrl())
+          const preferredBaseUrl = storedBaseUrl || normalizeBaseUrl(embeddedBaseUrl)
+
+          if (!preferredBaseUrl) {
+            setSettingsVisible(true)
+            setStatus('首次使用请填写上传服务地址。保存后下次打开会自动生成二维码。')
+            return
+          }
+
+          baseUrlInput.value = preferredBaseUrl
+          setSavedBaseUrl(preferredBaseUrl)
+          await createSession({
+            baseUrl: preferredBaseUrl,
+            persist: !storedBaseUrl && preferredBaseUrl === normalizeBaseUrl(embeddedBaseUrl),
+            auto: true,
+            notify: false,
+          })
+        } catch (error) {
+          setSettingsVisible(true)
+          setStatus(
+            error instanceof Error ? error.message : '初始化失败，请重新填写服务地址。',
+            'error',
+          )
+        }
+      }
+
+      window.addEventListener('message', (event) => {
+        const pluginMessage = event.data.pluginMessage
+        if (!pluginMessage || typeof pluginMessage !== 'object') {
+          return
+        }
+
+        if (pluginMessage.type === 'settings-loaded' && pendingSettingsResolver) {
+          pendingSettingsResolver(pluginMessage.baseUrl || '')
+          pendingSettingsResolver = null
+        }
+
+        if (pluginMessage.type === 'settings-saved' && pendingSaveResolver) {
+          pendingSaveResolver(pluginMessage.baseUrl || '')
+          pendingSaveResolver = null
+        }
+
+        if (pluginMessage.type === 'images-inserted' && pluginMessage.requestId) {
+          const request = pendingInsertRequests.get(pluginMessage.requestId)
+
+          if (request) {
+            pendingInsertRequests.delete(pluginMessage.requestId)
+            request.resolve(pluginMessage.imageIds || [])
+          }
+        }
+
+        if (pluginMessage.type === 'images-insert-failed' && pluginMessage.requestId) {
+          const request = pendingInsertRequests.get(pluginMessage.requestId)
+
+          if (request) {
+            pendingInsertRequests.delete(pluginMessage.requestId)
+            request.reject(new Error(pluginMessage.error || '插入截图失败'))
+          }
+        }
+      })
+
+      window.addEventListener('error', (event) => {
+        setStatus(`插件脚本报错：${event.message}`, 'error')
+      })
+
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event.reason instanceof Error ? event.reason.message : String(event.reason)
+        setStatus(`插件请求失败：${reason}`, 'error')
+      })
+
+      createButton.addEventListener('click', () => {
+        createSession()
+      })
+
+      refreshButton.addEventListener('click', () => {
+        createSession({
+          baseUrl: currentBaseUrl || baseUrlInput.value,
+          persist: false,
+          auto: false,
+        })
+      })
+
+      copyButton.addEventListener('click', async () => {
+        if (!currentUploadUrl) {
+          return
+        }
+
+        try {
+          await navigator.clipboard.writeText(currentUploadUrl)
+          setStatus('上传链接已复制。', 'ok')
+        } catch {
+          setStatus('复制失败，可以手动选中链接复制。', 'error')
+        }
+      })
+
+      changeButton.addEventListener('click', () => {
+        setSettingsVisible(true)
+        baseUrlInput.focus()
+      })
+
+      cancelButton.addEventListener('click', () => {
+        setSettingsVisible(false)
+      })
+
+      window.addEventListener('beforeunload', () => {
+        stopPolling()
+        closeSessionEvents()
+        resetPendingInsertRequests('插件窗口已关闭。')
+      })
+
+      initialize()
+    </script>
+  </body>
+</html>
