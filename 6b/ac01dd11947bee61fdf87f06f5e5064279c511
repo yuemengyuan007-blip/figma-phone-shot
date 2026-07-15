@@ -1,0 +1,65 @@
+.npmrc
+  s_38bec018546cd8::t_7fe6c4fbeb9c03 1 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a5762de96d3792b5ca7f504","tool_type":"agent","tool_id":"apply_patch","line_ranges":[{"Single":1}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "6bac01dd11947bee61fdf87f06f5e5064279c511",
+  "prompts": {},
+  "humans": {
+    "h_e76346c5542ea5": {
+      "author": "Your Name <yourname@bytedance.com>"
+    }
+  },
+  "sessions": {
+    "s_38bec018546cd8": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a57237496d3792b5ca7e347",
+        "model": "gpt-5.4__dev"
+      },
+      "human_author": "Your Name <yourname@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {
+    ".npmrc": [
+      {
+        "hash": "s_38bec018546cd8::t_7fe6c4fbeb9c03",
+        "line_ranges": [
+          {
+            "Single": 1
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a5762de96d3792b5ca7f504",
+            "tool_type": "agent",
+            "tool_id": "apply_patch",
+            "line_ranges": [
+              {
+                "Single": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_38bec018546cd8": {
+      "tool": "trae",
+      "conversation_id": "6a57237496d3792b5ca7e347",
+      "session_id": "6a57237496d3792b5ca7e347",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_38bec018546cd8::t_7fe6c4fbeb9c03": {
+      "tool": "trae",
+      "conversation_id": "6a57237496d3792b5ca7e347",
+      "session_id": "6a57237496d3792b5ca7e347",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
