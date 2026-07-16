@@ -30,8 +30,8 @@ https://figma-shot.yourdomain.com
    这样生成的 `manifest.json` 会把网络权限收紧到正式域名，而不是开发阶段的 `*`。
 
 ```bash
-cd /Users/bytedance/Desktop/skill/test/figma-phone-shot
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+cd /path/to/figma-phone-shot
+PATH=/path/to/your/node/bin:$PATH \
 npm run plugin:build:fixed -- https://figma-shot.yourdomain.com
 ```
 
@@ -84,7 +84,7 @@ npm run plugin:build:fixed -- https://figma-shot.yourdomain.com
 部署后执行：
 
 ```bash
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+PATH=/path/to/your/node/bin:$PATH \
 npm run deploy:check -- https://figma-shot.yourdomain.com
 ```
 
@@ -100,7 +100,7 @@ npm run deploy:check -- https://figma-shot.yourdomain.com
 ### 第二步：构建正式插件
 
 ```bash
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+PATH=/path/to/your/node/bin:$PATH \
 npm run plugin:build:fixed -- https://figma-shot.yourdomain.com
 ```
 

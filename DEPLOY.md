@@ -69,9 +69,9 @@ Start Command: npm start
 在本地执行：
 
 ```bash
-cd /Users/bytedance/Desktop/skill/test/figma-phone-shot
+cd /path/to/figma-phone-shot
 PLUGIN_DEFAULT_BASE_URL=https://figma-shot.yourdomain.com \
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+PATH=/path/to/your/node/bin:$PATH \
 npm run plugin:build
 ```
 

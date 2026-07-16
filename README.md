@@ -17,10 +17,10 @@
 npm install
 ```
 
-当前工作区也提供了本地 Node：
+如果你想显式指定本地 Node 路径，可以先设置自己的 `PATH` 后再执行：
 
 ```bash
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH npm install
+PATH=/path/to/your/node/bin:$PATH npm install
 ```
 
 ## 本地运行
@@ -73,7 +73,7 @@ https://figma-shot.yourdomain.com
 2. 再用固定地址重建插件：
 
 ```bash
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+PATH=/path/to/your/node/bin:$PATH \
 npm run plugin:build:fixed -- https://figma-shot.yourdomain.com
 ```
 
@@ -123,7 +123,7 @@ https://figma-shot.yourdomain.com/upload
 也可以直接运行：
 
 ```bash
-PATH=/Users/bytedance/Desktop/skill/test/.tools/node-v22.11.0-darwin-x64/bin:$PATH \
+PATH=/path/to/your/node/bin:$PATH \
 npm run deploy:check -- https://figma-shot.yourdomain.com
 ```
 
